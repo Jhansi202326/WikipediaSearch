@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search Wikipedia articles instantly.">
+    <title>Wikipedia Search</title>
+    <!-- Bootstrap 5 CSS (local) -->
+    <link href="vendor/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons (local) -->
+    <link href="vendor/css/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Inter Font (local) -->
+    <link href="vendor/css/inter-font.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ======================== -->
+    <!--   HOMEPAGE (Google-like) -->
+    <!-- ======================== -->
+    <section id="homePage" class="home-page">
+        <div class="home-content">
+            <!-- Logo / Title -->
+            <div class="logo-section mb-4">
+                <h1 class="logo-text">
+                    <span class="logo-w">W</span>
+                    <span class="logo-i">i</span>
+                    <span class="logo-k">k</span>
+                    <span class="logo-i2">i</span>
+                    <span class="logo-p">p</span>
+                    <span class="logo-e">e</span>
+                    <span class="logo-d">d</span>
+                    <span class="logo-i3">i</span>
+                    <span class="logo-a">a</span>
+                    <span class="logo-space">&nbsp;</span>
+                    <span class="logo-s">S</span>
+                    <span class="logo-e2">e</span>
+                    <span class="logo-a2">a</span>
+                    <span class="logo-r">r</span>
+                    <span class="logo-c">c</span>
+                    <span class="logo-h">h</span>
+                </h1>
+            </div>
+
+            <!-- Search Box -->
+            <div class="search-wrapper">
+                <form id="searchFormHome" class="search-form-home" novalidate>
+                    <div class="search-box-home">
+                        <i class="bi bi-search search-icon-home"></i>
+                        <input
+                            type="text"
+                            id="searchInputHome"
+                            class="search-input-home"
+                            placeholder="Search Wikipedia..."
+                            autocomplete="off"
+                            aria-label="Search Wikipedia"
+                        >
+                        <button type="button" id="clearBtnHome" class="clear-btn-home d-none" aria-label="Clear search">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </div>
+
+                    <!-- Autocomplete Dropdown -->
+                    <div id="autocompleteDropdown" class="autocomplete-dropdown d-none">
+                        <ul id="suggestionList" class="suggestion-list"></ul>
+                    </div>
+
+                    <!-- Validation -->
+                    <div id="validationMsgHome" class="validation-msg d-none">
+                        Please enter a search keyword
+                    </div>
+                </form>
+
+                <!-- Buttons -->
+                <div class="home-buttons mt-4">
+                    <button type="button" id="searchBtnHome" class="btn-home btn-primary-home">Search</button>
+                    <button type="button" id="luckyBtn" class="btn-home btn-secondary-home">I'm Feeling Lucky</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== -->
+    <!--   RESULTS PAGE           -->
+    <!-- ======================== -->
+    <section id="resultsPage" class="results-page d-none">
+
+        <!-- Top Bar -->
+        <header class="results-header">
+            <div class="results-header-inner">
+                <a href="#" id="logoLinkResults" class="results-logo-link">
+                    <span class="logo-mini">
+                        <span class="logo-w">W</span><span class="logo-i">i</span><span class="logo-k">k</span><span class="logo-i2">i</span><span class="logo-p">p</span><span class="logo-e">e</span><span class="logo-d">d</span><span class="logo-i3">i</span><span class="logo-a">a</span>
+                    </span>
+                </a>
+                <!-- Search in results page -->
+                <div class="results-search-box">
+                    <form id="searchFormResults" class="results-search-form" novalidate>
+                        <div class="search-box-results">
+                            <i class="bi bi-search search-icon-results"></i>
+                            <input
+                                type="text"
+                                id="searchInputResults"
+                                class="search-input-results"
+                                autocomplete="off"
+                                aria-label="Search Wikipedia"
+                            >
+                            <button type="button" id="clearBtnResults" class="clear-btn-results d-none" aria-label="Clear">
+                                <i class="bi bi-x-lg"></i>
+                            </button>
+                            <button type="submit" class="search-btn-results" aria-label="Search">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </header>
+
+        <!-- Results Count & Info -->
+        <div class="results-info container">
+            <p id="resultsCount" class="results-count-text"></p>
+        </div>
+
+        <!-- Loading -->
+        <div id="loadingSection" class="text-center my-5 d-none">
+            <div class="google-spinner">
+                <div class="spinner-dot"></div>
+                <div class="spinner-dot"></div>
+                <div class="spinner-dot"></div>
+                <div class="spinner-dot"></div>
+                <div class="spinner-dot"></div>
+            </div>
+            <p class="loading-text mt-3">Searching Wikipedia...</p>
+        </div>
+
+        <!-- Error / Info Message -->
+        <div id="messageSection" class="container text-center my-4 d-none">
+            <div class="message-box">
+                <i id="messageIcon" class="bi bi-info-circle"></i>
+                <p id="messageText" class="mt-2 mb-0"></p>
+            </div>
+        </div>
+
+        <!-- Results List -->
+        <div class="results-list container" id="resultsList">
+            <!-- Results will be injected here -->
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer id="appFooter" class="app-footer">
+        <div class="footer-top">
+            <p class="footer-location">Wikipedia — The Free Encyclopedia</p>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Wikipedia Search App</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle (local) -->
+    <script src="vendor/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>

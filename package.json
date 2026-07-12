@@ -1,0 +1,17 @@
+{
+  "name": "wikipedia-search",
+  "version": "1.0.0",
+  "description": "A Google-style responsive Wikipedia Search Application",
+  "main": "script.js",
+  "scripts": {
+    "start": "http-server . -p 8080 -o",
+    "dev": "http-server . -p 8080 -c-1 -o"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
